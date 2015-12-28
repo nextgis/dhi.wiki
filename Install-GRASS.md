@@ -81,3 +81,9 @@ Be carefull about error messages. If they appear, check the configuration parame
 make
 make install
 ```
+
+5. Check if it runs on demo location
+
+```
+GRASSBIN/bin/grass70 -text GRASSDATA/world/PERMANENT
+```
