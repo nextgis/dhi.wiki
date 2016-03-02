@@ -2,7 +2,7 @@ All scripts are run from OSGeo4W (https://trac.osgeo.org/osgeo4w/) shell or othe
 
 ##Download data
 Script: download_modis_data.py
-This accesses USGS Data Pool where MODIS data are available directly and downloads all HDFs tile by tile.
+This script runs `wget` to acess USGS Data Pool where MODIS data are available directly and downloads all HDFs tile by tile.
 
 Example:
 ```bash
@@ -12,17 +12,17 @@ python download_modis_data.py 2003 46 http://e4ftl01.cr.usgs.gov/MOTA/MCD15A2.00
 ##Prepare main data
 Script: prepare_data.py
 
-Example:
-
-```bash
-python prepare_data.py -o MOD_Grid_MOD15A2:Fpar_1km x:\MCD15A2\2003\hdf\ x:\MCD15A2\2003\tif-fpar\ -e SIN
-```
-
 This script is a wrapper for three steps:
 
 1. Convert HDF to TIFs tile by tile (separate script)
 1. Merge all TIF tiles into one VRT (separate script)
 1. Translate VRT to a single global TIF with or without reprojection (pure GDAL command)
+
+Example:
+
+```bash
+python prepare_data.py -o MOD_Grid_MOD15A2:Fpar_1km x:\MCD15A2\2003\hdf\ x:\MCD15A2\2003\tif-fpar\ -e SIN
+```
 
 More details for first two steps you'd like to use them separately.
 ###Convert from HDF to TIF
@@ -34,56 +34,70 @@ Example:
 python hdf2tif.py MOD_Grid_MOD15A2:Fpar_1km y:\source\MOD44B\2000.03.05\hdf\
 ```
 
-###Merge tiles into one tile
+###Merge tiles into a single raster
 Script: merge_all.py
 
 Example:
 
 ```bash
-python
+python merge_all.py 2003.vrt no 0 x:\MCD15A2\2003\hdf\2003\ x:\MCD15A2\2003\hdf\2003\
 ```
 
 ##Prepare QA data
 Script: prepare_data.py
 
+Prepares QA data the same way main data is prepared.
+
 Example:
 
 ```bash
-python prepare_data.py -o MOD_Grid_MOD15A2:Fpar_1km x:\MCD15A2\2003\hdf\ x:\MCD15A2\2003\tif-fpar\ -e SIN
+python prepare_data.py MOD_Grid_MOD15A2:FparLai_QC x:\MCD15A3\2003\hdf\ x:\MCD15A2\2003\qa\ -e SIN
 ```
     
 ##Patch missing northern latitudes in main data
 Script: patch_raster.py
 
+Reintroduces zeroes where they are present during the season, but miss during Jan, Feb and Nov, Dec. Script applies one the mid-season (summer) rasters where all pixels contain meaningful information as a mask, but it doesn't copy ANY information from this raster to the one being patched.
+
+Note that not all rasters are being patched as many don't need patching.
+
 Example:
 
 ```bash
-python 
+cd /d x:\dhi2\MCD15A2\2003\tif-fpar\
+python patch_raster.py -rs 2003.01.01.tif,2003.01.09.tif,2003.01.17.tif,2003.01.25.tif,2003.02.02.tif,2003.02.10.tif,2003.02.18.tif,2003.02.26.tif,2003.10.16.tif,2003.10.24.tif,2003.11.01.tif,2003.11.09.tif,2003.11.17.tif,2003.11.25.tif,2003.12.03.tif,2003.12.11.tif,2003.12.19.tif,2003.12.27.tif 2003.08.29.tif 255
 ```
 
 ##Patch missing northern latitudes in QA
 Script: patch_raster.py
 
+Does the same reintroduction for QA data. Note that 0 means perfect pixel so all reintroduced pixels are considered perfect, while this is not necessarily the case.
+
 Example:
     
 ```bash
-python 
+cd /d x:\dhi2\MCD15A2\2003\qa\
+python patch_raster.py -rs 2003.01.01.tif,2003.01.09.tif,2003.01.17.tif,2003.01.25.tif,2003.02.02.tif,2003.02.10.tif,2003.02.18.tif,2003.02.26.tif,2003.10.16.tif,2003.10.24.tif,2003.11.01.tif,2003.11.09.tif,2003.11.17.tif,2003.11.25.tif,2003.12.03.tif,2003.12.11.tif,2003.12.19.tif,2003.12.27.tif 2003.08.29.tif 147
 ```
 
-##Get rid on fill values
+##Get rid of fill values
 Script: calc_all.py
+
+Apply simple rule to turn all fill values to NODATA.
 
 Example:
     
 ```bash
-python 
+calc_all2.py x:\dhi2\MCD15A2\2003\tif-fpar\ x:\dhi2\MCD15A2\2003\tif-fpar-calc\
 ```
     
 ##Apply QA to data of interest
 Script: qa_all.py
 
+Joins together main data and QA to create new dataset where pixels with bad QA are masked to NODATA.
+
 Example:
 
 ```bash
-python 
+qa_all.py -s x:\dhi2\MCD15A2\2003\qa\ x:\dhi2\MCD15A2\2003\tif-lai-calc\ x:\dhi2\MCD15A2\2003\tif-lai-qa\
 ```
