@@ -1,10 +1,16 @@
-All scripts are run from OSGeo4W (https://trac.osgeo.org/osgeo4w/) shell or other environment where GDAL utilities are available.
+All scripts are run from OSGeo4W (https://trac.osgeo.org/osgeo4w/) shell or other environment where GDAL utilities are available. Each script has detailed documentation in its code, here only some parameters are described.
 
 ##Download data
 Script: download_modis_data.py
-This script runs `wget` to acess USGS Data Pool where MODIS data are available directly and downloads all HDFs tile by tile.
+This script runs `wget` to acess USGS Data Pool where MODIS data are available directly and downloads all HDFs tile by tile. 
 
-Example:
+User inputs: 
+* Data for which year needs to be donwloaded
+* How many time slices particular product has per year (i.e. MOD15A2 - 46, MOD13A2 - 23 etc.)
+* Link where data should be downloaded from
+* Path where data should be downloaded to
+
+Example: 
 ```bash
 python download_modis_data.py 2003 46 http://e4ftl01.cr.usgs.gov/MOTA/MCD15A2.005/ c:\temp\dhi\
 ```
@@ -18,6 +24,12 @@ This script is a wrapper for three steps:
 1. Merge all TIF tiles into one VRT (separate script)
 1. Translate VRT to a single global TIF with or without reprojection (pure GDAL command)
 
+User inputs: 
+* Name of the subdataset (can be determined with gdalinfo input.hdf
+* Where source HDFs are located
+* Where resulting TIFs should be placed
+* Output data CRS, use SIN to keep input CRS unchanged, i.e. sinusoidal.
+
 Example:
 
 ```bash
@@ -27,7 +39,11 @@ python prepare_data.py -o MOD_Grid_MOD15A2:Fpar_1km x:\MCD15A2\2003\hdf\ x:\MCD1
 More details for first two steps you'd like to use them separately.
 ###Convert from HDF to TIF
 Script: hdf2tif.py
-    
+
+User inputs: 
+* Name of the subdataset (can be determined with gdalinfo input.hdf).
+* Where resulting TIFs should be placed
+  
 Example:
 
 ```bash
