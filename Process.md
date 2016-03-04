@@ -53,10 +53,15 @@ python hdf2tif.py MOD_Grid_MOD15A2:Fpar_1km y:\source\MOD44B\2000.03.05\hdf\
 ###Merge tiles into a single raster
 Script: merge_all.py
 
+User inputs: 
+* Name of the output VRT or TIF file
+* Folder with input tiles
+* Folder for output file
+
 Example:
 
 ```bash
-python merge_all.py 2003.vrt no 0 x:\MCD15A2\2003\hdf\2003\ x:\MCD15A2\2003\hdf\2003\
+python merge_all.py 2003.vrt x:\MCD15A2\2003\hdf\2003\ x:\MCD15A2\2003\hdf\2003\
 ```
 
 ##Prepare QA data
@@ -65,6 +70,7 @@ Script: prepare_data.py
 Prepares QA data the same way main data is prepared.
 
 Example:
+User inputs: see above
 
 ```bash
 python prepare_data.py MOD_Grid_MOD15A2:FparLai_QC x:\MCD15A3\2003\hdf\ x:\MCD15A2\2003\qa\ -e SIN
@@ -76,6 +82,11 @@ Script: patch_raster.py
 Reintroduces zeroes where they are present during the season, but miss during Jan, Feb and Nov, Dec. Script applies one the mid-season (summer) rasters where all pixels contain meaningful information as a mask, but it doesn't copy ANY information from this raster to the one being patched.
 
 Note that not all rasters are being patched as many don't need patching.
+
+User inputs: 
+* List of rasters to patch
+* Reference raster
+* Highest meaningful value
 
 Example:
 
@@ -89,6 +100,8 @@ Script: patch_raster.py
 
 Does the same reintroduction for QA data. Note that 0 means perfect pixel so all reintroduced pixels are considered perfect, while this is not necessarily the case.
 
+User inputs: see above
+
 Example:
     
 ```bash
@@ -99,7 +112,11 @@ python patch_raster.py -rs 2003.01.01.tif,2003.01.09.tif,2003.01.17.tif,2003.01.
 ##Get rid of fill values
 Script: calc_all.py
 
-Apply simple rule to turn all fill values to NODATA.
+Apply simple calculation formula to turn all fill values to NODATA.
+
+User inputs: 
+* Input folder
+* Output folder
 
 Example:
     
@@ -110,7 +127,14 @@ calc_all2.py x:\dhi2\MCD15A2\2003\tif-fpar\ x:\dhi2\MCD15A2\2003\tif-fpar-calc\
 ##Apply QA to data of interest
 Script: qa_all.py
 
-Joins together main data and QA to create new dataset where pixels with bad QA are masked to NODATA.
+Joins together main data and QA to create new dataset where pixels with bad QA are masked to NODATA. Works in two steps:
+1. Creates binary mask from each QA raster (calculation rule is hardcoded).
+1. 
+
+User inputs: 
+* Folder with QA rasters
+* Folder with rasters to apply QA rasters to
+* Output folder
 
 Example:
 
