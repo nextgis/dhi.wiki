@@ -7,7 +7,7 @@ This script runs `wget` to acess USGS Data Pool where MODIS data are available d
 User inputs: 
 * Data for which year needs to be donwloaded
 * How many time slices particular product has per year (i.e. MOD15A2 - 46, MOD13A2 - 23 etc.)
-* Link where data should be downloaded from
+* Link where data should be downloaded from (there are two possible sources of the same data: [Data Pool Http](http://e4ftl01.cr.usgs.gov/MOTA/MCD15A2.005/) and [LADSWEB FTP](ftp://ladsweb.nascom.nasa.gov/allData/5/MCD15A2/2015/)
 * Path where data should be downloaded to
 
 Example: 
