@@ -128,7 +128,7 @@ patch_raster.py -if x:/MOD13A2/2015/qa -of x:/MOD13A2/2015/qa-patch -rs 2015.12.
 ```
 
 ##Get rid of fill values
-Script: calc_all.py
+Script: [calc_all.py](https://github.com/nextgis/dhi/blob/master/general/calc_all.py)
 
 Apply simple calculation formula to turn all fill values to NODATA.
 
