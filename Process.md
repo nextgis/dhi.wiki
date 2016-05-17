@@ -1,8 +1,9 @@
 All scripts are run from OSGeo4W (https://trac.osgeo.org/osgeo4w/) shell or other environment where GDAL utilities are available. Each script has detailed documentation in its code, here only some parameters are described.
 
 ##Download data
-Script: download_modis_data.py
-This script runs `wget` to acess USGS Data Pool where MODIS data are available directly and downloads all HDFs tile by tile. 
+Script: [download_modis_data.py](https://github.com/nextgis/dhi/blob/master/general/download_modis_data.py)
+
+This script runs `wget` to access USGS Data Pool where MODIS data are available directly and downloads all HDF files tile by tile. 
 
 User inputs: 
 * Data for which year needs to be downloaded
