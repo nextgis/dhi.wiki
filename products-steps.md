@@ -7,3 +7,5 @@
 | <tr> | apply QA  <td align="center" colspan="2"> [qa_all_mcd15a2.py](https://github.com/nextgis/dhi/blob/master/general/qa_all_mcd15a2.py) |   |  <td align="center" colspan="2"> [qa_all.py](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) |  [qa_all_mod17a2.py](https://github.com/nextgis/dhi/blob/master/general/qa_all_mod17a2.py) </tr>  
 | <tr> | mask <td align="center"> --- <td align="center"> --- |  | <td align="center" colspan="4"> [mask_all.py](https://github.com/nextgis/dhi/blob/master/general/mask_all.py)</tr> 
 |RESULT_DIR  | x:\MCD15A2\YEAR\tif-fpar-qa\  | x:\MCD15A2\YEAR\tif-lai-qa\ |  |  | x:\MOD13A2\YEAR\tif-ndvi-qa-mask\ | x:\MOD13A2\YEAR\tif-evi-qa-mask\ | x:\MOD17A2\YEAR\tif-gpp-qa-mask\  
+|DHI (SIN)  | +  | + | + | + | + | + | +
+|DHI (4326)  | +  | + | + | + | + | + | +
