@@ -10,4 +10,7 @@
 |RESULTS_TS  | tif-fpar-qa | tif-lai-qa |  |  | tif-ndvi-qa-mask | tif-evi-qa-mask | tif-gpp-qa-mask  
 |DHI (SIN)  | +  | + | + | + | + | + | +
 |DHI (4326)  | +  | + | + | + | + | + | +
-|RESULTS_DHI  | y:\dhi\global\fpar_8\combined-v5\  | y:\dhi\global\lai_8\combined-v5\ |  |  |  y:\dhi\global\ndvi\combined-v5\ | y:\dhi\global\evi\combined-v5\ | y:\dhi\global\gpp\combined-v5\
+|RESULTS_DHI  | fpar_8,v5  | lai_8,v5 |  |  |  ndvi,v5 | evi,v5 | gpp,v5
+
+* RESULTS_TS = 
+* RESULTS_DHI = y:\dhi\global\
