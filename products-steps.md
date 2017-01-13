@@ -8,10 +8,9 @@
 |apply QA | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) |
 |mask | - | - | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) |
 |RES_TS  | qa | qa |  |  | qa-mask | qa-mask | qa-mask  
-|DHI (SIN)  | +  | + | + | + | + | + | +
-|DHI (4326)  | +  | + | + | + | + | + | +
 |RES_DHI_COMB  | fpar_8,v5  | lai_8,v5 |  |  |  ndvi,v5 | evi,v5 | gpp,v5
 |RES_DHI_YEAR  | fpar_8,v5  |  |  |  |   | gpp,v5 | 
 
 * RES_TS_ROOT = \\nimbus\data\homes\dubinin\$ID$\$YEAR$\$RES_TS$ (results for time-series calculations) X:
-* RES_DHI_ROOT = \\hoard\data\dhi\global\ (results for DHI calculations) Y:
+* RES_DHI_COMB_ROOT = \\hoard\data\dhi\global\$PRODUCT$\combined-$VERSION$ (results for DHI calculations, combined product) Y:
+* RES_DHI_YEAR_ROOT = \\hoard\data\dhi\global\$PRODUCT$\yearly-$VERSION$ (results for DHI calculations, yearly product) Y:
