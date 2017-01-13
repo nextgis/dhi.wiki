@@ -7,10 +7,11 @@
 |strip fill values | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mcd15a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mcd15a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mcd15a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mcd15a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mod13a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mod13a2.py) | [+](https://github.com/nextgis/dhi/blob/master/general/calc_all_mod17a2.py) |
 |apply QA | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/qa_all.py) |
 |mask | - | - | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) | [+](https://github.com/nextgis/dhi/blob/master/general/mask_all.py) |
-|RESULTS_TS  | qa | qa |  |  | qa-mask | qa-mask | qa-mask  
+|RES_TS  | qa | qa |  |  | qa-mask | qa-mask | qa-mask  
 |DHI (SIN)  | +  | + | + | + | + | + | +
 |DHI (4326)  | +  | + | + | + | + | + | +
-|RESULTS_DHI  | fpar_8,v5  | lai_8,v5 |  |  |  ndvi,v5 | evi,v5 | gpp,v5
+|RES_DHI_COMB  | fpar_8,v5  | lai_8,v5 |  |  |  ndvi,v5 | evi,v5 | gpp,v5
+|RES_DHI_SMTH  |   |  |  |  |   |  | 
 
 * RESULTS_TS_ROOT = \\nimbus\data\homes\dubinin\$ID$\$YEAR$\$RESULTS_TS$ (results for time-series calculations) X:
 * RESULTS_DHI_ROOT = \\hoard\data\dhi\global\ (results for DHI calculations) Y:
