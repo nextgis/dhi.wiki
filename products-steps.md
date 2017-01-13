@@ -11,7 +11,7 @@
 |DHI (SIN)  | +  | + | + | + | + | + | +
 |DHI (4326)  | +  | + | + | + | + | + | +
 |RES_DHI_COMB  | fpar_8,v5  | lai_8,v5 |  |  |  ndvi,v5 | evi,v5 | gpp,v5
-|RES_DHI_SMTH  |   |  |  |  |   |  | 
+|RES_DHI_YEAR  | fpar_8,v5  |  |  |  |   | gpp,v5 | 
 
-* RESULTS_TS_ROOT = \\nimbus\data\homes\dubinin\$ID$\$YEAR$\$RESULTS_TS$ (results for time-series calculations) X:
-* RESULTS_DHI_ROOT = \\hoard\data\dhi\global\ (results for DHI calculations) Y:
+* RES_TS_ROOT = \\nimbus\data\homes\dubinin\$ID$\$YEAR$\$RES_TS$ (results for time-series calculations) X:
+* RES_DHI_ROOT = \\hoard\data\dhi\global\ (results for DHI calculations) Y:
